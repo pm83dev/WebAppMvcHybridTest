@@ -13,4 +13,14 @@ public static class InMemoryDb
     {
         return _products;
     }
+
+    public static void AddProduct(ProductData product)
+    {
+        _products.Add(product);
+    }
+
+    public static void RemoveProduct(ProductData product)
+    {
+        _products.Remove(product);
+    }   
 }

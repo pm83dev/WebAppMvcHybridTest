@@ -28,3 +28,4 @@
 /home/pm/Project/WebAppTest/obj/Debug/net8.0/WebAppTest.pdb
 /home/pm/Project/WebAppTest/obj/Debug/net8.0/WebAppTest.genruntimeconfig.cache
 /home/pm/Project/WebAppTest/obj/Debug/net8.0/ref/WebAppTest.dll
+/home/pm/Project/WebAppTest/obj/Debug/net8.0/WebAppTest.sourcelink.json
