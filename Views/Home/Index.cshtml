@@ -1,0 +1,111 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>
+        Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.
+    </p>
+</div>
+
+<div class="container">
+    <div class="row">
+        <!-- Colonna tabella -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Get Started with ASP.NET Core</h5>
+                    <div class="card-text">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-data">
+                                    <!-- Righe generate da JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://learn.microsoft.com/aspnet/core/getting-started" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonna news -->
+        <div class="col-md-6">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">Latest News</h5>
+                    <p class="card-text">
+                        Stay updated with the latest news and announcements from the ASP.NET team.
+                    </p>
+                    <div class="card-footer">
+                        <a href="https://learn.microsoft.com/aspnet/core/release-notes" class="btn btn-secondary">View Release Notes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const tableBody = document.querySelector('#table-body-data');
+
+    const populateTable = (items) => {
+        tableBody.innerHTML = '';
+        if (!Array.isArray(items)) {
+            console.warn("Nessun dato valido");
+            return;
+        }
+        items.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td>${item.price}</td>
+                <td>${item.description}</td>
+                <td>${item.category}</td>
+                <td>
+                    <button class="btn btn-sm btn-primary" onclick="editProduct('${item.name}')">Edit</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteProduct('${item.name}')">Delete</button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    };
+
+    const fetchData = async () => {
+        try {
+            const response = await fetch('/api/Product', {
+            });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const json = await response.json();
+            populateTable(json);
+        } catch (error) {
+            console.error("Errore nel caricamento dati:", error);
+        }
+    };
+
+    const editProduct = (name) => {
+        console.log("Edit product with Name:", name);
+        alert("Edit product with Name: " + name);
+        // Implement edit functionality here
+    };
+
+    const deleteProduct = (name) => {
+        console.log("Delete product with Name:", name);
+        alert("Delete product with Name: " + name);
+        // Implement delete functionality here
+    };
+
+    fetchData();
+</script>
